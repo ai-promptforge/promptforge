@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cloudstream61-stack.github.io/promptforge/sitemap.xml
