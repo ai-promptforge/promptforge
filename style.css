@@ -253,27 +253,4 @@ footer .logo>.logo-text{color:#fff}
 .page-img{max-width:760px;margin:28px auto 8px;padding:0 4px}
 .page-img img{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 24px 50px -18px rgba(234,88,12,.35),0 8px 24px rgba(17,24,39,.12);border:1px solid #FFEDD5;object-fit:cover}
 
-/* ---------- Free AI Image Generator (homepage) ---------- */
-#ai-image-generator{scroll-margin-top:92px}
-.ai-gen-card{background:var(--surface);border:1px solid #FED7AA;border-radius:var(--r-lg);padding:34px;margin:34px auto 8px;max-width:880px;box-shadow:var(--shadow-lg)}
-.ai-gen-card label:first-child{margin-top:0}
-.ai-gen-card textarea{resize:vertical;min-height:84px}
-.ai-example-chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0 4px}
-.ai-chips-label{font-size:13.5px;font-weight:650;color:var(--muted)}
-.ai-gen-btn{padding:15px 32px;font-size:16.5px;border-radius:14px}
 .btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
-.ai-gen-loading{text-align:center;padding:36px 16px 8px}
-.ai-gen-loading p{color:var(--muted);font-weight:600;margin:16px 0 0}
-.ai-spinner{width:54px;height:54px;margin:auto;border-radius:50%;border:5px solid #FFEDD5;border-top-color:var(--violet);animation:ai-spin .8s linear infinite}
-@keyframes ai-spin{to{transform:rotate(360deg)}}
-.ai-gen-error{background:#FFF1F2;border:1px solid #FECDD3;border-radius:16px;padding:18px 20px;margin-top:22px;text-align:center}
-.ai-gen-error p{color:#9F1239;margin:0 0 14px;font-weight:550}
-.ai-gen-result{margin-top:26px;text-align:center}
-.ai-gen-result img{display:block;max-width:100%;height:auto;margin:auto;border-radius:20px;border:1px solid #FFEDD5;box-shadow:0 24px 50px -18px rgba(234,88,12,.35),0 8px 24px rgba(17,24,39,.12)}
-.ai-gen-actions{justify-content:center}
-.ai-gen-note{color:var(--muted);font-size:13.5px;line-height:1.65;margin:24px 0 0;border-top:1px solid var(--line);padding-top:16px}
-@media(max-width:640px){
-  .ai-gen-card{padding:24px 20px;border-radius:20px}
-  .ai-gen-btn{width:100%}
-  .ai-gen-actions .btn{flex:1}
-}
