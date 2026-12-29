@@ -49,3 +49,43 @@ document.addEventListener('DOMContentLoaded',function(){
  document.querySelectorAll('.chip').forEach(function(c){c.onclick=function(){document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('active')});c.classList.add('active');active=c.getAttribute('data-cat');renderLibrary(active,search?search.value:'')}});
  if(search)search.oninput=function(){renderLibrary(active,search.value)};
 });
+
+// Homepage: tool search filter + quick chips + example copy buttons
+document.addEventListener('DOMContentLoaded',function(){
+ var search=document.getElementById('toolSearch');
+ var cards=document.querySelectorAll('#toolGrid .card');
+ var noResults=document.getElementById('noResults');
+ function filterTools(q){
+  q=(q||'').trim().toLowerCase();var visible=0;
+  cards.forEach(function(card){
+   var hay=(card.getAttribute('data-search')||card.textContent).toLowerCase();
+   var show=!q||hay.indexOf(q)>-1;
+   card.classList.toggle('hidden',!show);
+   if(show)visible++;
+  });
+  if(noResults)noResults.classList.toggle('show',visible===0);
+ }
+ if(search&&cards.length){
+  search.addEventListener('input',function(){
+   filterTools(search.value);
+   document.querySelectorAll('.quick-chip').forEach(function(c){c.classList.toggle('active',c.getAttribute('data-filter')===search.value.trim().toLowerCase())});
+  });
+ }
+ document.querySelectorAll('.quick-chip').forEach(function(chip){
+  chip.addEventListener('click',function(){
+   var q=chip.getAttribute('data-filter')||'';
+   if(search)search.value=q;
+   filterTools(q);
+   document.querySelectorAll('.quick-chip').forEach(function(c){c.classList.remove('active')});
+   chip.classList.add('active');
+   var grid=document.getElementById('tools');
+   if(grid&&q)grid.scrollIntoView({behavior:'smooth'});
+  });
+ });
+ document.querySelectorAll('[data-copy-target]').forEach(function(btn){
+  btn.addEventListener('click',function(){
+   var el=document.getElementById(btn.getAttribute('data-copy-target'));
+   if(el)copyText(el.textContent.trim());
+  });
+ });
+});
